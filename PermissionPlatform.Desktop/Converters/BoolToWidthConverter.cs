@@ -6,9 +6,9 @@ namespace PermissionPlatform.Desktop.Converters;
 
 public sealed class BoolToWidthConverter : IValueConverter
 {
-    public double ExpandedWidth { get; set; } = 260;
+    public double ExpandedWidth { get; set; } = 180;
 
-    public double CollapsedWidth { get; set; } = 92;
+    public double CollapsedWidth { get; set; } = 122;
 
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {

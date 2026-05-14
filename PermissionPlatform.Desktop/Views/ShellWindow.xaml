@@ -180,7 +180,7 @@
                         Padding="0,16,0,0"
                         BorderBrush="#234254"
                         BorderThickness="0,1,0,0">
-                    <Button Padding="14,12"
+                    <Button Padding="4,2"
                             Command="{Binding ToggleSidebarCommand}"
                             Background="{StaticResource SidebarSurfaceBrush}"
                             BorderBrush="#2B4A5E">

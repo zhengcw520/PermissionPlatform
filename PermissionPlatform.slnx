@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="PermissionPlatform.Core/PermissionPlatform.Core.csproj" />
   <Project Path="PermissionPlatform.Desktop/PermissionPlatform.Desktop.csproj" />
+  <Project Path="PermissionPlatform.Infrastructure/PermissionPlatform.Infrastructure.csproj" />
 </Solution>
