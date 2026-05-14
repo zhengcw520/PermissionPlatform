@@ -1,0 +1,83 @@
+<UserControl x:Class="PermissionPlatform.Desktop.Views.LogCenterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:ext="clr-namespace:PermissionPlatform.Desktop.Extensions"
+             xmlns:conv="clr-namespace:PermissionPlatform.Desktop.Converters"
+             mc:Ignorable="d"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+    <UserControl.Resources>
+        <conv:LevelToBrushConverter x:Key="LevelToBrushConverter" />
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Border Height="180"
+                    Padding="26"
+                    Background="{StaticResource HeroGradientBrush}"
+                    CornerRadius="26">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock FontSize="38"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   Text="{ext:Loc LogCenterTitle}" />
+                        <TextBlock Margin="0,8,0,0"
+                                   FontSize="14"
+                                   Foreground="#DDECF1"
+                                   Text="{ext:Loc LogCenterSubtitle}" />
+                    </StackPanel>
+
+                    <Button Grid.Column="1"
+                            Width="110"
+                            Height="38"
+                            VerticalAlignment="Bottom"
+                            Command="{Binding ExportCommand}"
+                            Content="{ext:Loc ExportLog}"
+                            Visibility="{Binding CanExport, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                </Grid>
+            </Border>
+
+            <Border Margin="0,18,0,0"
+                    Style="{StaticResource PageContainerStyle}">
+                <StackPanel>
+                    <TextBox Height="40"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             hc:InfoElement.Placeholder="{ext:Loc SearchLogPlaceholder}" />
+
+                    <DataGrid Style="{StaticResource DataGridStyle}"
+                              ItemsSource="{Binding Records}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Width="1.1*" Binding="{Binding Timestamp, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}" Header="{ext:Loc ColumnTime}" />
+                            <DataGridTemplateColumn Width="0.8*" Header="{ext:Loc ColumnLevel}">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="10,4"
+                                                HorizontalAlignment="Left"
+                                                Background="{Binding Level, Converter={StaticResource LevelToBrushConverter}}"
+                                                CornerRadius="10">
+                                            <TextBlock Foreground="White"
+                                                       Text="{Binding Level}" />
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Width="1*" Binding="{Binding Module}" Header="{ext:Loc ColumnModule}" />
+                            <DataGridTextColumn Width="1*" Binding="{Binding Action}" Header="{ext:Loc ColumnAction}" />
+                            <DataGridTextColumn Width="1*" Binding="{Binding OperatorName}" Header="{ext:Loc ColumnOperator}" />
+                            <DataGridTextColumn Width="2.5*" Binding="{Binding Message}" Header="{ext:Loc ColumnMessage}" />
+                            <DataGridTextColumn Width="1.2*" Binding="{Binding TraceId}" Header="{ext:Loc ColumnTraceId}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

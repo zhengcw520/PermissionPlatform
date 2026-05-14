@@ -1,0 +1,325 @@
+<Window x:Class="PermissionPlatform.Desktop.Views.ShellWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:prism="http://prismlibrary.com/"
+        xmlns:ext="clr-namespace:PermissionPlatform.Desktop.Extensions"
+        xmlns:conv="clr-namespace:PermissionPlatform.Desktop.Converters"
+        xmlns:core="clr-namespace:PermissionPlatform.Core.Constants;assembly=PermissionPlatform.Core"
+        mc:Ignorable="d"
+        Title="{ext:Loc AppTitle}"
+        Width="1520"
+        Height="920"
+        MinWidth="1240"
+        MinHeight="780"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource AppBackgroundBrush}">
+    <Window.Resources>
+        <conv:BoolToWidthConverter x:Key="BoolToWidthConverter" />
+        <conv:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </Window.Resources>
+
+    <Grid Background="{StaticResource AppBackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToWidthConverter}}" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Margin="0,0,16,0"
+                Padding="18,22,18,18"
+                CornerRadius="0,0,34,0"
+                Background="{StaticResource SidebarBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel>
+                    <Border Width="52"
+                            Height="52"
+                            HorizontalAlignment="Left"
+                            CornerRadius="18"
+                            Background="{StaticResource BrandTealBrush}">
+                        <TextBlock HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   Text="P" />
+                    </Border>
+
+                    <StackPanel Margin="0,18,0,0"
+                                Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                        <TextBlock FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   Text="{ext:Loc AppTitle}" />
+                        <TextBlock Margin="0,5,0,0"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   Foreground="#A7C0D1"
+                                   Text="{ext:Loc AppSubtitle}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1"
+                              Margin="0,28,0,0"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl ItemsSource="{Binding NavigationItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,0,14">
+                                    <Button Height="54"
+                                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding}"
+                                            Background="{StaticResource SidebarSurfaceBrush}"
+                                            BorderBrush="{x:Null}">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="ButtonBorder"
+                                                        Background="{TemplateBinding Background}"
+                                                        CornerRadius="18"
+                                                        Padding="16,0">
+                                                    <DockPanel>
+                                                        <Border Width="30"
+                                                                Height="30"
+                                                                CornerRadius="10"
+                                                                Background="#21455B">
+                                                            <TextBlock HorizontalAlignment="Center"
+                                                                       VerticalAlignment="Center"
+                                                                       FontFamily="Segoe MDL2 Assets"
+                                                                       FontSize="14"
+                                                                       Foreground="White"
+                                                                       Text="{Binding IconGlyph}" />
+                                                        </Border>
+                                                        <StackPanel Margin="14,0,0,0"
+                                                                    VerticalAlignment="Center"
+                                                                    Visibility="{Binding DataContext.IsSidebarCollapsed, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                                                            <TextBlock FontSize="14"
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="White"
+                                                                       Text="{Binding DisplayText}" />
+                                                            <TextBlock Margin="0,2,0,0"
+                                                                       FontSize="11"
+                                                                       Foreground="#98B4C5"
+                                                                       Text="{Binding Children.Count, StringFormat={}{0} items}" />
+                                                        </StackPanel>
+                                                    </DockPanel>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                        <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource SidebarSelectedBrush}" />
+                                                    </DataTrigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource SidebarHoverBrush}" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+
+                                    <ItemsControl Margin="0,10,0,0"
+                                                  ItemsSource="{Binding Children}"
+                                                  Visibility="{Binding IsExpanded, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Margin="18,0,0,8"
+                                                        Padding="10,10,12,10"
+                                                        Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"
+                                                        Background="Transparent"
+                                                        BorderBrush="{x:Null}">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border x:Name="ChildButtonBorder"
+                                                                    Background="{TemplateBinding Background}"
+                                                                    CornerRadius="14"
+                                                                    Padding="{TemplateBinding Padding}">
+                                                                <DockPanel>
+                                                                    <TextBlock Width="18"
+                                                                               FontFamily="Segoe MDL2 Assets"
+                                                                               FontSize="12"
+                                                                               Foreground="#BFD5E2"
+                                                                               Text="{Binding IconGlyph}" />
+                                                                    <TextBlock Margin="10,0,0,0"
+                                                                               VerticalAlignment="Center"
+                                                                               FontSize="13"
+                                                                               FontWeight="SemiBold"
+                                                                               Foreground="#EAF6FB"
+                                                                               Text="{Binding DisplayText}"
+                                                                               Visibility="{Binding DataContext.IsSidebarCollapsed, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                                                                </DockPanel>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                    <Setter TargetName="ChildButtonBorder" Property="Background" Value="#244D62" />
+                                                                </DataTrigger>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="ChildButtonBorder" Property="Background" Value="#1C4256" />
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <Border Grid.Row="2"
+                        Padding="0,16,0,0"
+                        BorderBrush="#234254"
+                        BorderThickness="0,1,0,0">
+                    <Button Padding="14,12"
+                            Command="{Binding ToggleSidebarCommand}"
+                            Background="{StaticResource SidebarSurfaceBrush}"
+                            BorderBrush="#2B4A5E">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="16"
+                                        Padding="{TemplateBinding Padding}">
+                                    <DockPanel>
+                                        <TextBlock Width="20"
+                                                   VerticalAlignment="Center"
+                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontSize="12"
+                                                   Foreground="White"
+                                                   Text="&#xE76B;" />
+                                        <TextBlock Margin="10,0,0,0"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="White"
+                                                   FontWeight="SemiBold"
+                                                   Text="{ext:Loc Collapse}"
+                                                   Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                                    </DockPanel>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1"
+              Margin="22,20,22,22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Padding="26"
+                    CornerRadius="30"
+                    Background="{StaticResource HeaderPanelBrush}"
+                    Effect="{StaticResource SoftShadowEffect}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border Width="92"
+                                Height="32"
+                                HorizontalAlignment="Left"
+                                Background="#E5F6F1"
+                                CornerRadius="16">
+                            <TextBlock HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource BrandTealBrush}"
+                                       Text="{ext:Loc Overview}" />
+                        </Border>
+
+                        <TextBlock Grid.Row="1"
+                                   Margin="0,18,0,0"
+                                   FontSize="42"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource BrandDarkBrush}"
+                                   Text="{Binding CurrentPageTitle}" />
+
+                        <TextBlock Grid.Row="2"
+                                   Margin="0,10,0,0"
+                                   FontSize="14"
+                                   Foreground="{StaticResource SubtleTextBrush}"
+                                   Text="{Binding CurrentPageSubtitle}" />
+                    </Grid>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <ComboBox Width="130"
+                                  Height="44"
+                                  Margin="0,0,14,0"
+                                  ItemsSource="{Binding LanguageOptions}"
+                                  SelectedValue="{Binding SelectedLanguage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                  SelectedValuePath="CultureName"
+                                  DisplayMemberPath="DisplayName"
+                                  VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <DockPanel Grid.Column="2"
+                               VerticalAlignment="Center">
+                        <Border Margin="0,0,16,0"
+                                Padding="14,10"
+                                VerticalAlignment="Center"
+                                CornerRadius="22"
+                                Background="#EEF7FA">
+                            <DockPanel>
+                                <Border Width="40"
+                                        Height="40"
+                                        CornerRadius="20"
+                                        Background="{StaticResource BrandTealBrush}">
+                                    <TextBlock HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               FontWeight="Bold"
+                                               Foreground="White"
+                                               Text="{Binding CurrentUser.Initials}" />
+                                </Border>
+                                <StackPanel Margin="12,0,0,0">
+                                    <TextBlock FontWeight="Bold"
+                                               Foreground="{StaticResource BrandDarkBrush}"
+                                               Text="{Binding CurrentUser.DisplayName}" />
+                                    <TextBlock FontSize="12"
+                                               Foreground="{StaticResource SubtleTextBrush}"
+                                               Text="{Binding CurrentUser.Email}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <Button Width="108"
+                                Height="42"
+                                Command="{Binding LogoutCommand}"
+                                Content="{ext:Loc Logout}"
+                                Style="{StaticResource SecondaryActionButtonStyle}"
+                                VerticalAlignment="Center" />
+                    </DockPanel>
+                </Grid>
+            </Border>
+
+            <ContentControl Grid.Row="1"
+                            Margin="0,22,0,0"
+                            prism:RegionManager.RegionName="{x:Static core:RegionNames.MainContentRegion}" />
+        </Grid>
+    </Grid>
+</Window>

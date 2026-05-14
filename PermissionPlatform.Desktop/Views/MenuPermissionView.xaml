@@ -1,0 +1,133 @@
+<UserControl x:Class="PermissionPlatform.Desktop.Views.MenuPermissionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:ext="clr-namespace:PermissionPlatform.Desktop.Extensions"
+             mc:Ignorable="d"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Border Padding="28"
+                    Background="{StaticResource HeroGradientBrush}"
+                    CornerRadius="30"
+                    Effect="{StaticResource SoftShadowEffect}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <Border Width="126"
+                                Height="34"
+                                HorizontalAlignment="Left"
+                                Background="#EBF8F4"
+                                CornerRadius="17">
+                            <TextBlock HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="#175F5E"
+                                       Text="{ext:Loc MenuPolicies}" />
+                        </Border>
+                        <TextBlock Margin="0,18,0,0"
+                                   FontSize="38"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   Text="{ext:Loc MenuPermissionTitle}" />
+                        <TextBlock Margin="0,10,0,0"
+                                   FontSize="14"
+                                   Foreground="#DDF1F2"
+                                   TextWrapping="Wrap"
+                                   Text="{ext:Loc MenuPermissionSubtitle}" />
+                    </StackPanel>
+
+                    <Button Grid.Column="1"
+                            VerticalAlignment="Bottom"
+                            Command="{Binding CreateCommand}"
+                            Content="{ext:Loc NewMenu}"
+                            Style="{StaticResource PrimaryActionButtonStyle}"
+                            Visibility="{Binding CanCreate, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                </Grid>
+            </Border>
+
+            <Border Margin="0,20,0,0"
+                    Style="{StaticResource PageContainerStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock FontSize="24"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource BrandDarkBrush}"
+                                       Text="Policy registry" />
+                            <TextBlock Margin="0,8,0,0"
+                                       FontSize="13"
+                                       Foreground="{StaticResource SubtleTextBrush}"
+                                       Text="Keep directories, menus, button actions, and route visibility aligned across the whole system." />
+                        </StackPanel>
+
+                        <TextBox Grid.Column="1"
+                                 Width="300"
+                                 Margin="12,0,0,0"
+                                 Style="{StaticResource FlatSearchTextBoxStyle}"
+                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                 hc:InfoElement.Placeholder="{ext:Loc SearchMenuPlaceholder}" />
+
+                        <Border Grid.Column="2"
+                                Margin="14,0,0,0"
+                                Padding="14,12"
+                                Background="#F6FAFD"
+                                CornerRadius="16">
+                            <TextBlock Foreground="{StaticResource BrandDarkBrush}"
+                                       FontWeight="SemiBold"
+                                       Text="{Binding Records.Count, StringFormat={}Items: {0}}" />
+                        </Border>
+                    </Grid>
+
+                    <DataGrid Grid.Row="1"
+                              Style="{StaticResource DataGridStyle}"
+                              ItemsSource="{Binding Records}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Width="1.35*" Binding="{Binding Name}" Header="{ext:Loc ColumnName}" />
+                            <DataGridTextColumn Width="0.95*" Binding="{Binding ParentName}" Header="{ext:Loc ColumnParent}" />
+                            <DataGridTextColumn Width="1.15*" Binding="{Binding Route}" Header="{ext:Loc ColumnRoute}" />
+                            <DataGridTextColumn Width="0.75*" Binding="{Binding TypeText}" Header="{ext:Loc ColumnType}" />
+                            <DataGridTextColumn Width="1.25*" Binding="{Binding PermissionCode}" Header="{ext:Loc ColumnPermission}" />
+                            <DataGridTextColumn Width="0.7*" Binding="{Binding IconGlyph}" Header="{ext:Loc ColumnIcon}" />
+                            <DataGridTextColumn Width="0.55*" Binding="{Binding SortOrder}" Header="{ext:Loc ColumnSort}" />
+                            <DataGridCheckBoxColumn Width="0.7*" Binding="{Binding IsVisible}" Header="{ext:Loc ColumnVisible}" />
+                            <DataGridTemplateColumn Width="1*" Header="{ext:Loc ColumnAction}">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Margin="0,0,12,0"
+                                                    Style="{StaticResource ActionLinkButtonStyle}"
+                                                    Content="{ext:Loc Edit}" />
+                                            <Button Style="{StaticResource ActionLinkButtonStyle}"
+                                                    Foreground="{StaticResource DangerBrush}"
+                                                    Content="{ext:Loc Delete}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
